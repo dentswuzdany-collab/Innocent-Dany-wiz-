@@ -1,0 +1,48 @@
+<%- include('partials-head', {
+  meta: {
+    title: post.title + ' | ' + siteName,
+    description: post.excerpt || post.title,
+    path: '/post/' + post.slug
+  }
+}) %>
+
+<%- include('partials-header') %>
+
+<main>
+  <article class="section">
+    <div class="container article-container">
+
+      <a href="javascript:history.back()" class="text-link">
+        ← Back
+      </a>
+
+      <p class="eyebrow article-category">
+        <%= post.category || 'Publication' %>
+      </p>
+
+      <h1 class="article-title"><%= post.title %></h1>
+
+      <% if (post.created_at) { %>
+        <p class="article-date">
+          Published:
+          <%= new Date(post.created_at).toLocaleDateString() %>
+        </p>
+      <% } %>
+
+      <% if (post.image_url) { %>
+        <img class="article-image"
+             src="<%= post.image_url %>"
+             alt="<%= post.title %>">
+      <% } %>
+
+      <% if (post.excerpt) { %>
+        <p class="article-excerpt"><%= post.excerpt %></p>
+      <% } %>
+
+      <div class="prose body-copy"><%= post.body %></div>
+
+    </div>
+  </article>
+</main>
+
+<%- include('partials-footer') %>
