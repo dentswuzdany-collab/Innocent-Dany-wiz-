@@ -1,0 +1,132 @@
+<%- include('partials-head', {
+  meta: {
+    title: 'Admin Dashboard | ' + siteName,
+    description: 'Manage website publications.',
+    path: '/admin'
+  }
+}) %>
+
+<main class="admin-page">
+  <div class="container">
+
+    <div class="admin-header">
+      <div>
+        <p class="eyebrow">WEBSITE MANAGEMENT</p>
+        <h1>Admin Dashboard</h1>
+        <p>Manage your articles, updates and projects.</p>
+      </div>
+
+      <div class="admin-actions">
+        <a href="/" class="btn btn-outline">View Website</a>
+        <a href="/admin/new" class="btn btn-primary">+ New Publication</a>
+      </div>
+    </div>
+
+    <% if (message) { %>
+      <div class="alert alert-success"><%= message %></div>
+    <% } %>
+
+    <section class="admin-panel">
+
+      <div class="section-heading">
+        <h2>Your Publications</h2>
+        <span><%= posts.length %> items</span>
+      </div>
+
+      <% if (posts && posts.length) { %>
+
+        <div class="table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <% posts.forEach(post => { %>
+                <tr>
+                  <td>
+                    <strong><%= post.title %></strong>
+                  </td>
+
+                  <td><%= post.category || 'General' %></td>
+
+                  <td>
+                    <% if (post.published) { %>
+                      <span class="status status-published">Published</span>
+                    <% } else { %>
+                      <span class="status status-draft">Draft</span>
+                    <% } %>
+                  </td>
+
+                  <td>
+                    <%= post.created_at
+                      ? new Date(post.created_at).toLocaleDateString()
+                      : '—' %>
+                  </td>
+
+                  <td>
+                    <div class="table-actions">
+                      <a href="/admin/edit/<%= post.id %>"
+                         class="action-link">
+                        Edit
+                      </a>
+
+                      <% if (post.published) { %>
+                        <a href="/post/<%= post.slug %>"
+                           class="action-link">
+                          View
+                        </a>
+                      <% } %>
+
+                      <form action="/admin/delete/<%= post.id %>"
+                            method="POST"
+                            onsubmit="return confirm('Are you sure you want to delete this publication?');">
+
+                        <input type="hidden"
+                               name="_csrf"
+                               value="<%= csrfToken %>">
+
+                        <button type="submit" class="delete-link">
+                          Delete
+                        </button>
+
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+
+      <% } else { %>
+
+        <p class="empty-state">
+          You have not created any publications yet.
+          Select "New Publication" to create your first one.
+        </p>
+
+      <% } %>
+
+    </section>
+
+    <div class="admin-footer">
+      <form action="/admin/logout" method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button type="submit" class="btn btn-outline">
+          Log Out
+        </button>
+      </form>
+    </div>
+
+  </div>
+</main>
+
+</body>
+</html>
