@@ -1,0 +1,56 @@
+<%- include('partials-head', {
+  meta: {
+    title: 'Admin Login | ' + siteName,
+    description: 'Administrator login page.',
+    path: '/admin/login'
+  }
+}) %>
+
+<main class="login-page">
+  <div class="login-card">
+
+    <a href="/" class="brand">
+      <span class="brand-mark">I</span>
+      <span><%= siteName %></span>
+    </a>
+
+    <h1>Administrator Login</h1>
+    <p>Sign in to manage your website.</p>
+
+    <% if (error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+
+    <form action="/admin/login" method="POST">
+
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <label for="username">Username</label>
+      <input
+        type="text"
+        id="username"
+        name="username"
+        autocomplete="username"
+        required>
+
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        autocomplete="current-password"
+        required>
+
+      <button type="submit" class="btn btn-primary btn-full">
+        Sign In
+      </button>
+
+    </form>
+
+    <a href="/" class="back-link">Return to website</a>
+
+  </div>
+</main>
+
+</body>
+</html>
