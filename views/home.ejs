@@ -1,0 +1,135 @@
+<%- include('partials-head', {
+  meta: {
+    title: siteName + ' | Official Website',
+    description: 'Welcome to my official website. Explore my background, ideas, articles and innovation projects.',
+    path: '/'
+  }
+}) %>
+
+<%- include('partials-header') %>
+
+<main>
+
+  <section class="hero">
+    <div class="container hero-grid">
+
+      <div class="hero-content">
+        <p class="eyebrow">WELCOME TO MY OFFICIAL WEBSITE</p>
+
+        <h1>
+          Ideas, innovation and
+          <span>purposeful growth.</span>
+        </h1>
+
+        <p class="hero-description">
+          I am passionate about learning, creativity, technology
+          and developing practical ideas that can contribute
+          positively to society.
+        </p>
+
+        <div class="hero-actions">
+          <a href="/about" class="btn btn-primary">Discover My Story</a>
+          <a href="/projects" class="btn btn-outline">Explore My Projects</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="profile-placeholder">
+          <span>I</span>
+        </div>
+        <p class="profile-caption">Learning. Creating. Innovating.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LATEST UPDATES</p>
+          <h2>Recent publications</h2>
+        </div>
+        <a href="/updates" class="text-link">View all updates →</a>
+      </div>
+
+      <% if (posts && posts.length) { %>
+        <div class="card-grid">
+
+          <% posts.forEach(post => { %>
+            <article class="content-card">
+
+              <% if (post.image_url) { %>
+                <a href="/post/<%= post.slug %>">
+                  <img class="card-image"
+                       src="<%= post.image_url %>"
+                       alt="<%= post.title %>">
+                </a>
+              <% } %>
+
+              <div class="card-content">
+                <p class="card-category">
+                  <%= post.category || 'Update' %>
+                </p>
+
+                <h3>
+                  <a href="/post/<%= post.slug %>">
+                    <%= post.title %>
+                  </a>
+                </h3>
+
+                <p>
+                  <%= post.excerpt || '' %>
+                </p>
+
+                <a class="text-link"
+                   href="/post/<%= post.slug %>">
+                  Read more →
+                </a>
+              </div>
+
+            </article>
+          <% }) %>
+
+        </div>
+      <% } else { %>
+        <p class="empty-state">
+          New updates and publications will appear here.
+        </p>
+      <% } %>
+
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container feature-grid">
+
+      <div>
+        <p class="eyebrow">WHAT I DO</p>
+        <h2>Turning knowledge into practical ideas.</h2>
+      </div>
+
+      <div class="feature-list">
+        <div class="feature-item">
+          <h3>Learning and research</h3>
+          <p>Exploring knowledge, developing skills and understanding society.</p>
+        </div>
+
+        <div class="feature-item">
+          <h3>Innovation and technology</h3>
+          <p>Exploring practical solutions to everyday challenges.</p>
+        </div>
+
+        <div class="feature-item">
+          <h3>Projects and creativity</h3>
+          <p>Documenting ideas, experiments and meaningful work.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<%- include('partials-footer') %>
