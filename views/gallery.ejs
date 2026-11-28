@@ -1,0 +1,57 @@
+<%- include('partials-head', {
+  meta: {
+    title: 'Gallery | ' + siteName,
+    description: 'Explore photographs and visual updates from my activities and projects.',
+    path: '/gallery'
+  }
+}) %>
+
+<%- include('partials-header') %>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">PHOTOGRAPHS AND MEMORIES</p>
+      <h1>My Gallery</h1>
+      <p>A collection of photographs from my activities, experiences and projects.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <% if (photos && photos.length) { %>
+
+        <div class="gallery-grid">
+          <% photos.forEach(photo => { %>
+
+            <a class="gallery-item"
+               href="/post/<%= photo.slug %>">
+
+              <img src="<%= photo.image_url %>"
+                   alt="<%= photo.title %>"
+                   loading="lazy">
+
+              <div class="gallery-caption">
+                <h3><%= photo.title %></h3>
+              </div>
+
+            </a>
+
+          <% }) %>
+        </div>
+
+      <% } else { %>
+
+        <p class="empty-state">
+          No photographs have been published yet.
+          Images added to published posts will appear here.
+        </p>
+
+      <% } %>
+
+    </div>
+  </section>
+</main>
+
+<%- include('partials-footer') %>
