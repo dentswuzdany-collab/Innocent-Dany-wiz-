@@ -1,0 +1,155 @@
+<%- include('partials-head', {
+  meta: {
+    title: (post ? 'Edit Publication' : 'New Publication') + ' | ' + siteName,
+    description: 'Create or edit a website publication.',
+    path: '/admin'
+  }
+}) %>
+
+<main class="admin-page">
+  <div class="container">
+
+    <div class="admin-header">
+      <div>
+        <p class="eyebrow">CONTENT MANAGEMENT</p>
+
+        <h1>
+          <%= post ? 'Edit Publication' : 'Create Publication' %>
+        </h1>
+
+        <p>Write and manage content for your website.</p>
+      </div>
+
+      <a href="/admin" class="btn btn-outline">
+        ← Back to Dashboard
+      </a>
+    </div>
+
+    <% if (error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+
+    <section class="admin-panel">
+
+      <form
+        action="<%= post ? '/admin/edit/' + post.id : '/admin/posts' %>"
+        method="POST"
+        enctype="multipart/form-data">
+
+        <input type="hidden"
+               name="_csrf"
+               value="<%= csrfToken %>">
+
+        <div class="form-group">
+          <label for="title">Publication Title</label>
+
+          <input
+            type="text"
+            id="title"
+            name="title"
+            value="<%= post ? post.title : '' %>"
+            placeholder="Enter your title"
+            maxlength="180"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category</label>
+
+          <select id="category" name="category" required>
+            <option value="">Select a category</option>
+
+            <option value="Update"
+              <%= post && post.category === 'Update' ? 'selected' : '' %>>
+              Update
+            </option>
+
+            <option value="Article"
+              <%= post && post.category === 'Article' ? 'selected' : '' %>>
+              Article
+            </option>
+
+            <option value="Project"
+              <%= post && post.category === 'Project' ? 'selected' : '' %>>
+              Project
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="excerpt">Short Description</label>
+
+          <textarea
+            id="excerpt"
+            name="excerpt"
+            rows="3"
+            maxlength="300"
+            placeholder="Write a short summary of this publication"><%= post ? (post.excerpt || '') : '' %></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="body">Full Content</label>
+
+          <textarea
+            id="body"
+            name="body"
+            rows="14"
+            placeholder="Write your full article, update or project description here..."
+            required><%= post ? (post.body || '') : '' %></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="image">Upload Photograph</label>
+
+          <input
+            type="file"
+            id="image"
+            name="image"
+            accept="image/jpeg,image/png,image/webp">
+
+          <p class="small-note">
+            Accepted formats: JPG, PNG and WebP.
+            Leave this field empty if you do not want to upload
+            a new image.
+          </p>
+
+          <% if (post && post.image_url) { %>
+            <div class="current-image">
+              <p>Current image:</p>
+              <img src="<%= post.image_url %>"
+                   alt="Current publication image">
+            </div>
+          <% } %>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <input
+            type="checkbox"
+            id="published"
+            name="published"
+            <%= post && post.published ? 'checked' : '' %>>
+
+          <label for="published">
+            Publish this content immediately
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            <%= post ? 'Save Changes' : 'Create Publication' %>
+          </button>
+
+          <a href="/admin" class="btn btn-outline">
+            Cancel
+          </a>
+        </div>
+
+      </form>
+
+    </section>
+
+  </div>
+</main>
+
+</body>
+</html>
