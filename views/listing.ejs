@@ -1,0 +1,77 @@
+<%- include('partials-head', {
+  meta: {
+    title: heading + ' | ' + siteName,
+    description: intro,
+    path: '/' + (typeof pagePath !== 'undefined' ? pagePath : '')
+  }
+}) %>
+
+<%- include('partials-header') %>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">EXPLORE MY WORK</p>
+      <h1><%= heading %></h1>
+      <p><%= intro %></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <% if (posts && posts.length) { %>
+
+        <div class="card-grid">
+
+          <% posts.forEach(post => { %>
+
+            <article class="content-card">
+
+              <% if (post.image_url) { %>
+                <a href="/post/<%= post.slug %>">
+                  <img class="card-image"
+                       src="<%= post.image_url %>"
+                       alt="<%= post.title %>"
+                       loading="lazy">
+                </a>
+              <% } %>
+
+              <div class="card-content">
+                <p class="card-category">
+                  <%= post.category || heading %>
+                </p>
+
+                <h3>
+                  <a href="/post/<%= post.slug %>">
+                    <%= post.title %>
+                  </a>
+                </h3>
+
+                <p><%= post.excerpt || '' %></p>
+
+                <a class="text-link"
+                   href="/post/<%= post.slug %>">
+                  Read more →
+                </a>
+              </div>
+
+            </article>
+
+          <% }) %>
+
+        </div>
+
+      <% } else { %>
+
+        <p class="empty-state">
+          There are no published items in this section yet.
+        </p>
+
+      <% } %>
+
+    </div>
+  </section>
+</main>
+
+<%- include('partials-footer') %>
