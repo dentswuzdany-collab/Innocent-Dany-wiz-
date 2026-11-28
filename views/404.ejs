@@ -1,0 +1,30 @@
+<%- include('partials-head', {
+  meta: {
+    title: 'Page Not Found | ' + siteName,
+    description: 'The page you are looking for could not be found.',
+    path: '/404'
+  }
+}) %>
+
+<%- include('partials-header') %>
+
+<main class="error-page">
+  <div class="container">
+
+    <p class="error-code">404</p>
+
+    <h1>Page Not Found</h1>
+
+    <p>
+      Sorry, the page you are looking for does not exist
+      or may have been moved.
+    </p>
+
+    <a href="/" class="btn btn-primary">
+      Return to Homepage
+    </a>
+
+  </div>
+</main>
+
+<%- include('partials-footer') %>
