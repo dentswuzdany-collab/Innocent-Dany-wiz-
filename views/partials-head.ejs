@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title><%= meta?.title || siteName %></title>
+
+  <meta name="description"
+        content="<%= meta?.description || 'Official personal website, portfolio and projects.' %>">
+
+  <meta name="robots" content="index, follow">
+  <link rel="canonical"
+        href="<%= siteUrl %><%= meta?.path || '/' %>">
+
+  <meta property="og:title" content="<%= meta?.title || siteName %>">
+  <meta property="og:description"
+        content="<%= meta?.description || 'Explore my work, ideas and projects.' %>">
+  <meta property="og:type" content="website">
+  <meta property="og:url"
+        content="<%= siteUrl %><%= meta?.path || '/' %>">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
